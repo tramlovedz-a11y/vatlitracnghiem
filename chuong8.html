@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1e3c72">
+<title>Chương 8: Nguyên lí I Nhiệt động lực học - Trắc nghiệm Vật lí 1</title>
+<script>
+window.MathJax = {
+ tex: {inlineMath: [['\\(','\\)'], ['$','$']], displayMath: [['\\[','\\]'], ['$$','$$']]},
+ options: {skipHtmlTags: ['script','noscript','style','textarea','pre','code']}
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:#f4f7f6;--card:#fff;--tx:#1e293b;--mu:#64748b;--pr:#1e3c72;--pr2:#2a5298;--ok:#10b981;--okb:#d1fae5;--no:#ef4444;--nob:#fee2e2;--bd:#e2e8f0;--sh:0 10px 25px rgba(30,60,114,.10);--fig:#f8fafc;--exp:#f8fafc}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--tx:#f1f5f9;--mu:#94a3b8;--okb:#064e3b;--nob:#7f1d1d;--bd:#334155;--sh:0 10px 25px rgba(0,0,0,.35);--fig:#f8fafc;--exp:#172033}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}body{padding-bottom:24px}
+.top{background:linear-gradient(135deg,#1e3c72,#2a5298);color:#fff;padding:calc(env(safe-area-inset-top) + 20px) 18px 24px;border-radius:0 0 28px 28px;box-shadow:var(--sh);text-align:center}.top h1{margin:4px 0 0;font-size:clamp(20px,4vw,27px);font-weight:800;letter-spacing:.2px}.top p{margin:6px 0 0;opacity:.92;font-size:14px}
+.wrap{width:min(100%,760px);margin:0 auto;padding:16px}.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:clamp(16px,4vw,22px);box-shadow:var(--sh);margin-bottom:16px}
+.progress-bg{height:7px;background:var(--bd);border-radius:99px;overflow:hidden;margin-bottom:16px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#1e3c72,#2a5298);transition:width .25s}.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mu);font-weight:750;margin-bottom:12px;padding-bottom:12px;border-bottom:2px dashed var(--bd)}
+.q{font-size:17px;font-weight:700;margin:10px 0 16px;line-height:1.55}.fig{background:var(--fig);border-radius:14px;margin:12px 0 18px;padding:10px;border:1px solid #dbe4ef;display:grid;place-items:center;overflow:hidden}.fig svg{width:100%;max-width:560px;height:auto;display:block}
+.opt{display:flex;gap:13px;align-items:center;width:100%;min-height:56px;text-align:left;font:inherit;color:var(--tx);background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:10px 14px;margin-bottom:10px;transition:border-color .18s,background .18s;cursor:pointer}.opt .l{flex:none;width:32px;height:32px;border-radius:8px;background:var(--bd);display:grid;place-items:center;font-weight:850;font-size:14px}.opt:not([disabled]):hover{border-color:var(--pr);background:color-mix(in srgb,var(--pr) 6%,var(--card))}.opt.ok{background:var(--okb);border-color:var(--ok)}.opt.ok .l{background:var(--ok);color:#fff}.opt.no{background:var(--nob);border-color:var(--no)}.opt.no .l{background:var(--no);color:#fff}.opt[disabled]{cursor:default}
+.input-area{width:100%;padding:12px 14px;border:2px solid var(--bd);border-radius:14px;font:inherit;color:var(--tx);background:var(--card);margin:4px 0 10px;outline:none}.input-area:focus{border-color:var(--pr)}.hint{font-size:13px;color:var(--mu);display:block;margin:0 0 6px}.feedback{display:none;font-size:14px;font-weight:750;padding:10px 12px;border-radius:10px;margin:10px 0}.feedback.good{background:var(--okb);color:var(--tx)}.feedback.bad{background:var(--nob);color:var(--tx)}.feedback.neutral{background:var(--fig);border:1px solid var(--bd)}
+.exp{display:none;background:var(--exp);border-radius:16px;padding:16px;margin-top:16px;border:1px solid var(--bd);overflow-wrap:anywhere}.exp.on{display:block;animation:fadeIn .25s}.exp h3{margin:0 0 8px;font-size:16px;color:var(--pr)}.exp p{margin:0 0 8px;font-size:14.5px;white-space:pre-line}.exp p:last-child{margin-bottom:0}@media(prefers-color-scheme:dark){.exp h3{color:#9dbbff}}@keyframes fadeIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.controls{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;justify-content:center}.btn{flex:1;min-width:110px;min-height:48px;border:0;border-radius:14px;font:inherit;font-weight:750;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;padding:10px 12px;transition:transform .1s,opacity .1s}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.4;cursor:not-allowed}.btn-primary{background:linear-gradient(135deg,#1e3c72,#2a5298);color:#fff;box-shadow:0 6px 15px rgba(42,82,152,.2)}.btn-secondary{background:var(--card);color:var(--tx);border:2px solid var(--bd)}
+.jump-container{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 22px;color:var(--mu);font-weight:700;font-size:14px}.jump-container select{font:inherit;padding:10px 12px;border:2px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);max-width:100%}.note{font-size:12px;color:var(--mu);margin-top:8px}.manual-area{display:flex;gap:8px;flex-wrap:wrap}.manual-area input{flex:1;min-width:150px}.status-pill{display:inline-block;font-size:12px;font-weight:800;padding:4px 8px;border-radius:99px;background:#dcfce7;color:#166534}.status-pill.review{background:#fef3c7;color:#92400e}.status-pill.conditional{background:#dbeafe;color:#1e40af}.summary{font-size:13px;color:var(--mu);margin-top:12px}.method-note{border-left:3px solid #64748b;padding-left:12px}.status-counts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.status-counts span{border:1px solid var(--bd);border-radius:9px;padding:4px 8px;font-size:12px;color:var(--mu)}
+@media(max-width:480px){.q{font-size:16px}.opt{padding:10px 11px}.controls .btn{min-width:calc(50% - 10px)}}
+</style>
+</head>
+<body>
+<header class="top"><h1>🔥 Chương 8: Nguyên lí I Nhiệt động lực học</h1><p>Vật lí Đại cương · 57 câu (409–465) · SVG minh họa · MathJax 3</p></header>
+<main class="wrap">
+<section class="card" id="quiz-container" aria-live="polite"><div class="progress-bg"><div class="progress-fill" id="progress-fill"></div></div><div id="question-content"></div></section>
+<nav class="controls" aria-label="Điều hướng câu hỏi"><a href="index.html" class="btn btn-secondary">🏠 Trang chủ</a><button class="btn btn-secondary" id="btn-prev" type="button">← Câu Trước</button><button class="btn btn-primary" id="btn-next" type="button">Câu Tiếp Theo →</button></nav>
+<div class="jump-container"><label for="question-select">Chuyển nhanh đến câu:</label><select id="question-select"></select></div>
+<section class="card"><b>Tổng kết bộ câu hỏi</b><p class="summary">Đã trích xuất 57 câu thuộc Chương VIII từ Câu 409 đến Câu 465, theo PDF trang 111–123. Câu không có phương án hoặc thiếu đồ thị được giữ nguyên dạng tự luận/đánh dấu rà soát, không tự tạo đáp án trắc nghiệm.</p><p class="summary" id="summary"></p><div class="status-counts" id="status-counts"></div><p class="note method-note">Quy ước xuyên suốt: A &gt; 0 khi hệ nhận công; Q &gt; 0 khi hệ nhận nhiệt; ΔU = A + Q. Đáp số số học được chấm với dung sai phù hợp. Những câu `review` cần đối chiếu lại dữ kiện/đồ thị gốc.</p></section>
+</main>
+<script>
+const questions = [
+  {
+    "id": 409,
+    "question": "Chỉ ra phát biểu nào sau đây là Sai khi nói về nội năng, nhiệt lượng và công của một hệ nhiệt động?",
+    "type": "mc",
+    "options": [
+      "Nội năng của một hệ nhiệt động bằng tổng công và nhiệt mà hệ đó trao đổi với ngoại vật.",
+      "Nhiệt lượng Q là phần năng lượng tương ứng với chuyển động nhiệt hỗn loạn mà hệ nhiệt động trao đổi với môi trường ngoài.",
+      "Công A và nhiệt lượng Q phụ thuộc vào quá trình biến đổi còn nội năng U chỉ phụ thuộc vào trạng thái đầu và cuối của quá trình."
+    ],
+    "answer": 0,
+    "explanation": "Theo quy ước ghi ngay trong đề, A>0 và Q>0 khi hệ nhận công và nhận nhiệt. Nguyên lí I là ΔU=A+Q. Nội năng U là hàm trạng thái; công A và nhiệt lượng Q là các đại lượng phụ thuộc đường đi. Phát biểu A nhầm nội năng với tổng công và nhiệt trao đổi trong một quá trình nên sai.",
+    "note": "PDF đặt dòng “Quy ước: Công A và nhiệt lượng Q có dấu dương khi hệ thực sự nhận từ bên ngoài” trong một hàng khung trước ba phát biểu. Mình giữ dòng này làm quy ước, không coi là phương án trả lời.",
+    "status": "verified",
+    "diagram": "energy",
+    "context": "Quy ước của đề: Công A và nhiệt lượng Q có dấu dương khi hệ thực sự nhận từ bên ngoài."
+  },
+  {
+    "id": 410,
+    "question": "Chỉ ra phát biểu nào sau đây là Sai khi nói về nhiệt dung của một hệ nhiệt động?",
+    "type": "mc",
+    "options": [
+      "Khi đun nóng đẳng áp và đun nóng đẳng tích cùng một khối lượng khí xác định để nhiệt độ tăng thêm một độ thì tốn cùng một nhiệt lượng.",
+      "Nhiệt dung của một hệ là nhiệt lượng cần thiết để nhiệt độ của nó tăng thêm một độ.",
+      "Nhiệt dung riêng của một chất là nhiệt lượng cần thiết để nhiệt độ của một đơn vị khối lượng chất đó tăng thêm một độ.",
+      "Nhiệt dung mol của một chất là nhiệt lượng cần thiết để nhiệt độ của một mol chất đó tăng thêm một độ."
+    ],
+    "answer": 0,
+    "explanation": "Với khí lí tưởng, Cp>Cv vì khi đun nóng đẳng áp khí vừa tăng nội năng vừa giãn nở sinh công. Cùng độ tăng nhiệt độ, Qp=nCpΔT lớn hơn Qv=nCvΔT. Vì vậy phát biểu A nói hai nhiệt lượng bằng nhau là sai.",
+    "note": "So sánh trên áp dụng cho cùng lượng khí và cùng độ tăng nhiệt độ.",
+    "status": "verified",
+    "diagram": "dof"
+  },
+  {
+    "id": 411,
+    "question": "Chỉ ra trường hợp nội năng của vật bị biến đổi không phải do truyền nhiệt trong các trường hợp sau?",
+    "type": "mc",
+    "options": [
+      "Chậu nước để ngoài nắng một lúc thì nóng lên.",
+      "Gió mùa đông bắc tràn về làm cho không khí lạnh đi.",
+      "Cho cơm nóng vào bát thì bưng bát cũng thấy nóng.",
+      "Khi trời lạnh, ta xoa hai bàn tay vào nhau cho ấm lên."
+    ],
+    "answer": 3,
+    "explanation": "Xoa hai bàn tay làm cơ năng chuyển thành nội năng do ma sát, tức là thực hiện công lên hệ. Ba trường hợp còn lại là trao đổi năng lượng do chênh lệch nhiệt độ (truyền nhiệt).",
+    "note": "Cần phân biệt hai cách làm biến đổi nội năng: truyền nhiệt và thực hiện công.",
+    "status": "verified",
+    "diagram": "energy"
+  },
+  {
+    "id": 412,
+    "question": "Chỉ ra phát biểu Sai với nguyên lí I nhiệt động lực học?",
+    "type": "mc",
+    "options": [
+      "Nhiệt lượng mà hệ truyền cho môi trường xung quanh bằng tổng của công mà hệ sinh ra và độ biến thiên nội năng của hệ.",
+      "Nhiệt lượng mà hệ nhận được sẽ chuyển hóa thành độ biến thiên nội năng của hệ và công mà hệ sinh ra.",
+      "Công mà hệ nhận được bằng tổng đại số của độ biến thiên nội năng của hệ với nhiệt lượng mà hệ truyền cho môi trường xung quanh.",
+      "Độ biến thiên nội năng của hệ bằng tổng đại số nhiệt lượng và công mà hệ nhận được."
+    ],
+    "answer": 0,
+    "explanation": "Với quy ước A,Q dương khi hệ nhận, ΔU=A+Q. Gọi Qra=-Q là nhiệt hệ truyền ra và Wra=-A là công hệ sinh ra, suy ra Qra=Wra-ΔU, không phải Wra+ΔU như phương án A. Các phát biểu B, C, D tương đương các cách viết đúng của nguyên lí I.",
+    "note": "Dùng nhất quán quy ước dấu của Câu 409; không trộn A nhận vào với công hệ sinh ra.",
+    "status": "verified",
+    "diagram": "energy"
+  },
+  {
+    "id": 413,
+    "question": "Một khí lí tưởng thực hiện quá trình đẳng tích 1–2 rồi đẳng áp 2–3 như hình. Chỉ ra quá trình nào khí nhận nhiệt, quá trình nào khí tỏa nhiệt?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Đọc đồ thị p–V: 1→2 là đẳng tích và áp suất giảm nên nhiệt độ giảm, ΔU<0; vì A=0 nên Q=ΔU<0: khí tỏa nhiệt. 2→3 là đẳng áp và thể tích tăng nên nhiệt độ tăng, khí giãn nở sinh công; để vừa tăng nội năng vừa sinh công, khí phải nhận nhiệt, Q>0.",
+    "answerText": "1→2: tỏa nhiệt. 2→3: nhận nhiệt.",
+    "note": "Đồ thị gốc ở trang 112: đoạn 1→2 thẳng đứng đi xuống; đoạn 2→3 nằm ngang sang phải. Không có phương án A–D đi kèm.",
+    "status": "verified",
+    "diagram": "pv_413"
+  },
+  {
+    "id": 414,
+    "question": "Cho n mol chất khí lí tưởng biến đổi từ trạng thái có nhiệt độ T₁ sang trạng thái có nhiệt độ T₂; với i là số bậc tự do của chất khí lí tưởng và R là hằng số khí lí tưởng. Chỉ ra công thức độ biến thiên nội năng ΔU của chất khí?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Nội năng khí lí tưởng chỉ phụ thuộc nhiệt độ. Với i bậc tự do, U=(i/2)nRT nên ΔU=(i/2)nR(T₂−T₁)=nCv(T₂−T₁).",
+    "answerText": "ΔU = (i/2)nR(T₂−T₁).",
+    "note": "PDF không in các phương án lựa chọn; đây là câu yêu cầu nêu công thức.",
+    "status": "verified",
+    "diagram": "energy"
+  },
+  {
+    "id": 415,
+    "question": "Chỉ ra có mấy cách làm thay đổi nội năng của một vật (hệ)?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Có hai cách: thực hiện công lên hệ và truyền nhiệt cho hệ. Hai cơ chế này được tổng hợp trong nguyên lí I nhiệt động lực học.",
+    "answerText": "Có 2 cách: thực hiện công và truyền nhiệt.",
+    "note": "Câu hỏi gốc không kèm phương án lựa chọn.",
+    "status": "verified",
+    "diagram": "energy"
+  },
+  {
+    "id": 416,
+    "question": "Trong một quá trình biến đổi của một hệ khí lí tưởng nhất định, gọi A và Q lần lượt là công và nhiệt lượng mà hệ khí nhận được trong quá trình đó. Chỉ ra công thức nguyên lí I nhiệt động lực học?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Theo quy ước dấu của chương, A là công hệ nhận và Q là nhiệt lượng hệ nhận. Độ biến thiên nội năng bằng tổng đại số hai phần năng lượng trao đổi: ΔU=A+Q.",
+    "answerText": "ΔU = A + Q.",
+    "note": "Câu hỏi gốc không kèm phương án lựa chọn; quy ước A,Q nhận vào là dương.",
+    "status": "verified",
+    "diagram": "energy"
+  },
+  {
+    "id": 417,
+    "question": "Chỉ ra số bậc tự do i của khí metan (CH₄)?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Ở mô hình khí lí tưởng phân tử đa nguyên tử không thẳng, bỏ qua các mode dao động ở nhiệt độ thường, phân tử có 3 bậc tự do tịnh tiến và 3 bậc tự do quay. Tổng i=6.",
+    "answerText": "i = 6.",
+    "note": "Dùng mô hình phân tử CH₄ đa nguyên tử không thẳng ở nhiệt độ thường; không tính bậc tự do dao động.",
+    "status": "verified",
+    "diagram": "dof",
+    "target": 6,
+    "tolerance": 0.01
+  },
+  {
+    "id": 418,
+    "question": "Cho n mol chất khí lí tưởng được nén đẳng áp từ trạng thái có nhiệt độ T₁ sang trạng thái có nhiệt độ T₂; với i là số bậc tự do của chất khí lí tưởng và R là hằng số khí lí tưởng. Chỉ ra công thức công mà chất khí nhận được?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Ở đẳng áp, công khí thực hiện là A′=pΔV=nR(T₂−T₁). Công mà khí nhận có dấu ngược lại: A=−A′=nR(T₁−T₂). Khi nén, T₂<T₁ nên A>0.",
+    "answerText": "A = nR(T₁−T₂).",
+    "note": "Phân biệt công khí nhận A với công khí thực hiện A′; hai đại lượng trái dấu.",
+    "status": "verified",
+    "diagram": "piston"
+  },
+  {
+    "id": 419,
+    "question": "Chỉ ra khái niệm quá trình đoạn nhiệt?",
+    "type": "mc",
+    "options": [
+      "Quá trình đoạn nhiệt là quá trình hệ chỉ nhận nhiệt mà không truyền nhiệt.",
+      "Quá trình đoạn nhiệt là quá trình hệ chỉ truyền nhiệt mà không nhận nhiệt.",
+      "Quá trình đoạn nhiệt là quá trình hệ hoàn toàn cách nhiệt Q = 0.",
+      "Quá trình đoạn nhiệt là quá trình hệ có thể nhận nhiệt và truyền nhiệt."
+    ],
+    "answer": 2,
+    "explanation": "Quá trình đoạn nhiệt là quá trình không trao đổi nhiệt với môi trường, do đó Q=0. Nội năng vẫn có thể thay đổi nếu hệ nhận hoặc sinh công.",
+    "note": "Đoạn nhiệt không đồng nghĩa với đẳng nhiệt.",
+    "status": "verified",
+    "diagram": "insulated"
+  },
+  {
+    "id": 420,
+    "question": "Một chất khí lí tưởng nhất định thực hiện quá trình đoạn nhiệt từ trạng thái (p₁,V₁) sang (p₂,V₂); γ là hằng số Poisson. Chỉ ra mối liên hệ giữa p và V?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Đối với khí lí tưởng trong quá trình đoạn nhiệt thuận nghịch: pV^γ=const. Do đó p₁V₁^γ=p₂V₂^γ.",
+    "answerText": "p₁V₁^γ = p₂V₂^γ.",
+    "note": "PDF không cung cấp phương án lựa chọn.",
+    "status": "verified",
+    "diagram": "pv_adiabatic"
+  },
+  {
+    "id": 421,
+    "question": "Chỉ ra khái niệm nhiệt dung mol của một chất?",
+    "type": "mc",
+    "options": [
+      "Nhiệt dung mol của một chất là nhiệt dung ứng với một đơn vị khối lượng của chất đó.",
+      "Nhiệt dung mol của một chất là nhiệt dung ứng với một mol của chất đó.",
+      "Nhiệt dung mol của một chất là nhiệt dung ứng với một đơn vị thể tích của chất đó.",
+      "Nhiệt dung mol của một chất là nhiệt dung ứng với một đơn vị chiều dài của chất đó."
+    ],
+    "answer": 1,
+    "explanation": "Nhiệt dung mol là nhiệt lượng cần để làm nhiệt độ của một mol chất tăng một kelvin (hoặc một độ Celsius đối với độ chênh nhiệt độ).",
+    "note": "Không nhầm nhiệt dung mol với nhiệt dung riêng tính trên một đơn vị khối lượng.",
+    "status": "verified",
+    "diagram": "dof"
+  },
+  {
+    "id": 422,
+    "question": "Một chất khí lí tưởng nhất định thực hiện quá trình đoạn nhiệt từ trạng thái có nhiệt độ T₁, thể tích V₁ sang trạng thái có nhiệt độ T₂, thể tích V₂; γ là hằng số Poisson. Chỉ ra mối liên hệ giữa T và V?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Từ phương trình đoạn nhiệt TV^(γ−1)=const, suy ra T₁V₁^(γ−1)=T₂V₂^(γ−1).",
+    "answerText": "T₁V₁^(γ−1) = T₂V₂^(γ−1).",
+    "note": "Câu hỏi gốc không kèm các lựa chọn.",
+    "status": "verified",
+    "diagram": "pv_adiabatic"
+  },
+  {
+    "id": 423,
+    "question": "Một chất khí lí tưởng nhất định thực hiện quá trình giãn đoạn nhiệt. Chỉ ra đồ thị biểu diễn quá trình trên trong hệ tọa độ p–V?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Trên đồ thị p–V, giãn đoạn nhiệt là một đường cong đi xuống khi V tăng và dốc hơn đường đẳng nhiệt đi qua cùng trạng thái. Đường cong thỏa pV^γ=const, γ>1.",
+    "answerText": "Đường cong đoạn nhiệt đi xuống trên p–V, dốc hơn đường đẳng nhiệt.",
+    "note": "PDF chỉ nêu yêu cầu vẽ/chọn đồ thị nhưng không in hình lựa chọn.",
+    "status": "verified",
+    "diagram": "pv_adiabatic"
+  },
+  {
+    "id": 424,
+    "question": "Chỉ ra khái niệm nào chưa chính xác khi nói về sự truyền nhiệt giữa các vật khác nhau?",
+    "type": "mc",
+    "options": [
+      "Nhiệt có thể tự truyền giữa hai vật có cùng nhiệt độ.",
+      "Nhiệt vẫn có thể truyền từ vật lạnh hơn sang vật nóng hơn.",
+      "Nhiệt không thể tự truyền từ vật lạnh hơn sang vật nóng hơn.",
+      "Nhiệt có thể tự truyền từ vật nóng hơn sang vật lạnh hơn."
+    ],
+    "answer": 0,
+    "explanation": "Nhiệt tự truyền do chênh lệch nhiệt độ từ vật nóng sang vật lạnh. Hai vật cùng nhiệt độ không có dòng nhiệt tự phát do chênh lệch nhiệt độ. Nhiệt có thể được chuyển từ lạnh sang nóng khi có tác động bên ngoài (ví dụ máy lạnh), nên phương án B không nhất thiết sai.",
+    "note": "Phân biệt “tự truyền” với truyền nhiệt có cung cấp công từ bên ngoài.",
+    "status": "verified",
+    "diagram": "heatbath"
+  },
+  {
+    "id": 425,
+    "question": "Chỉ ra quá trình nào khí nhận công dựa vào biểu thức nguyên lí I nhiệt động lực học?",
+    "type": "mc",
+    "options": [
+      "Nhiệt lượng mà khí nhận được bằng độ tăng nội năng của khí.",
+      "Nhiệt lượng mà khí nhận được nhỏ hơn độ tăng nội năng của khí.",
+      "Nhiệt lượng mà khí nhận được lớn hơn độ tăng nội năng của khí.",
+      "Nhiệt lượng mà khí nhận được có thể lớn hơn hoặc nhỏ hơn nhưng không thể bằng độ tăng nội năng của khí."
+    ],
+    "answer": 1,
+    "explanation": "Theo ΔU=A+Q, công hệ nhận A=ΔU−Q. Khí nhận công khi A>0, tức ΔU>Q. Do đó nhiệt lượng khí nhận nhỏ hơn độ tăng nội năng.",
+    "note": "Áp dụng đúng quy ước A dương khi hệ nhận công.",
+    "status": "verified",
+    "diagram": "energy"
+  },
+  {
+    "id": 426,
+    "question": "Khối khí thực hiện quá trình chuyển trạng thái như đồ thị p–T. Chỉ ra dạng đúng của hệ thức nguyên lí I nhiệt động lực học?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Đồ thị p–T là đường thẳng đứng đi lên: T không đổi, p tăng. Với khí lí tưởng, pV=nRT nên V giảm, tức nén đẳng nhiệt. ΔU=0; theo ΔU=A+Q suy ra A+Q=0. Nén nên A>0, khí tỏa nhiệt Q<0.",
+    "answerText": "ΔU = 0; A + Q = 0, với A>0 và Q<0.",
+    "note": "Đồ thị gốc ở trang 113 là p theo T, đoạn 1→2 thẳng đứng hướng lên; nhiệt độ không đổi.",
+    "status": "verified",
+    "diagram": "pt_isotherm"
+  },
+  {
+    "id": 427,
+    "question": "Chỉ ra đại lượng nào không phụ thuộc vào đường đi trong một quá trình biến đổi trạng thái?",
+    "type": "mc",
+    "options": [
+      "Công mà hệ nhận được hoặc hệ thực hiện được.",
+      "Nhiệt lượng hệ trao đổi với môi trường.",
+      "Cả 3 đại lượng: Độ biến thiên nội năng, công và nhiệt lượng.",
+      "Độ biến thiên nội năng."
+    ],
+    "answer": 3,
+    "explanation": "Nội năng là hàm trạng thái, nên ΔU chỉ phụ thuộc trạng thái đầu và cuối. Công và nhiệt lượng phụ thuộc đường đi/quá trình biến đổi.",
+    "note": "Định luật I liên hệ ΔU với A và Q nhưng không biến A hoặc Q thành hàm trạng thái.",
+    "status": "verified",
+    "diagram": "state"
+  },
+  {
+    "id": 428,
+    "question": "Chỉ ra công thức nào sau đây là sai về nhiệt dung mol đẳng tích, nhiệt dung mol đẳng áp và mối liên hệ giữa hai đại lượng đó?",
+    "type": "mc",
+    "options": [
+      "Nhiệt dung mol đẳng tích Cᵥ: (i/2 − 1)R.",
+      "Nhiệt dung mol đẳng áp Cₚ: (i/2 + 1)R.",
+      "Mối liên hệ Cₚ − Cᵥ = R.",
+      "Hệ số Poisson γ = (i+2)/i."
+    ],
+    "answer": 0,
+    "explanation": "Theo định lý phân bố đều năng lượng cho khí lí tưởng, Cv=(i/2)R; Cp=Cv+R=((i+2)/2)R và γ=Cp/Cv=(i+2)/i. Phương án A sai vì trừ 1 thay vì không có số hạng −1.",
+    "note": "Đọc công thức Cᵥ trong PDF trang 114: ký hiệu trong ngoặc là (i/2−1)R, đây chính là biểu thức sai cần chọn.",
+    "status": "verified",
+    "diagram": "dof"
+  },
+  {
+    "id": 429,
+    "question": "Xác định các cụm từ thích hợp để điền vào chỗ trống để tạo thành phát biểu đúng về nhiệt lượng: “Nhiệt lượng là ...(1)... chuyển giữa một hệ và môi trường quanh nó vì có một sự chênh lệch ...(2)... giữa chúng.”",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Nhiệt lượng là năng lượng truyền giữa hệ và môi trường do chênh lệch nhiệt độ. Vì vậy (1) là “năng lượng”, (2) là “nhiệt độ”.",
+    "answerText": "(1) năng lượng; (2) nhiệt độ.",
+    "note": "Giữ nguyên cấu trúc câu hỏi điền khuyết trong PDF.",
+    "status": "verified",
+    "diagram": "heatbath"
+  },
+  {
+    "id": 430,
+    "question": "Một khối khí lí tưởng biến đổi trạng thái theo một quá trình nhiệt động lực học. Xác định công thức Sai khi tính nhiệt lượng Q ứng với mỗi quá trình?",
+    "type": "mc",
+    "options": [
+      "Quá trình đoạn nhiệt: Q₁₂ = 0.",
+      "Quá trình đẳng tích: Q₁₂ = n(i/2)R(T₂−T₁).",
+      "Quá trình đẳng áp: Q₁₂ = n(i/2+1)R(T₂−T₁).",
+      "Quá trình đẳng nhiệt: Q₁₂ = nRT ln(V₁/V₂)."
+    ],
+    "answer": 3,
+    "explanation": "Đẳng nhiệt khí lí tưởng có ΔU=0, nên nhiệt lượng hệ nhận bằng công khí thực hiện: Q₁₂=nRT ln(V₂/V₁). Công thức in ở phương án D đảo tỷ số thể tích, vì vậy sai. Các công thức đoạn nhiệt, đẳng tích và đẳng áp còn lại đúng theo quy ước Q nhận dương.",
+    "note": "Công thức và ký hiệu được đối chiếu ảnh PDF trang 114.",
+    "status": "verified",
+    "diagram": "pv_isotherm"
+  },
+  {
+    "id": 431,
+    "question": "Một khối khí lí tưởng biến đổi trạng thái theo một quá trình nhiệt động lực học. Xác định công thức Sai tính công A ứng với mỗi quá trình?",
+    "type": "mc",
+    "options": [
+      "Quá trình đoạn nhiệt: A₁₂ = n(i/2)R(T₁−T₂).",
+      "Quá trình đẳng nhiệt: A₁₂ = nRT ln(V₁/V₂).",
+      "Quá trình đẳng tích: A₁₂ = 0.",
+      "Quá trình đẳng áp: A₁₂ = nR(T₁−T₂)."
+    ],
+    "answer": 0,
+    "explanation": "A là công hệ nhận. Đoạn nhiệt Q=0 nên ΔU=A=nCv(T₂−T₁)=n(i/2)R(T₂−T₁). Phương án A dùng (T₁−T₂), ngược dấu. Công đẳng nhiệt nhận A=nRT ln(V₁/V₂), đẳng tích A=0 và đẳng áp A=nR(T₁−T₂).",
+    "note": "Quy ước A dương khi hệ nhận công như Câu 409. Công thức in trong ảnh PDF trang 114–115.",
+    "status": "verified",
+    "diagram": "pv_adiabatic"
+  },
+  {
+    "id": 432,
+    "question": "Xác định hệ thức nguyên lí I nhiệt động lực học của quá trình nén đẳng nhiệt?",
+    "type": "mc",
+    "options": [
+      "Q + A = 0 với A < 0.",
+      "Q − A = 0 với A > 0.",
+      "Q + A = 0 với A > 0.",
+      "Q − A = 0 với A < 0."
+    ],
+    "answer": 2,
+    "explanation": "Nén đẳng nhiệt khí lí tưởng có ΔU=0, nên A+Q=0. Khí nhận công nên A>0; để cân bằng, khí tỏa nhiệt Q<0. Chọn phương án C.",
+    "note": "A là công khí nhận, không phải công khí thực hiện.",
+    "status": "verified",
+    "diagram": "piston"
+  },
+  {
+    "id": 433,
+    "question": "Xác định hệ thức nguyên lí I nhiệt động lực học của quá trình giãn đoạn nhiệt?",
+    "type": "mc",
+    "options": [
+      "ΔU = A với A > 0.",
+      "ΔU = A với A < 0.",
+      "ΔU = Q với Q < 0.",
+      "ΔU = Q với Q > 0."
+    ],
+    "answer": 1,
+    "explanation": "Đoạn nhiệt có Q=0 nên ΔU=A. Khi giãn nở, khí thực hiện công lên môi trường, nghĩa là công nhận A<0; nội năng giảm. Chọn B.",
+    "note": "Sử dụng quy ước dấu A dương khi hệ nhận công.",
+    "status": "verified",
+    "diagram": "insulated"
+  },
+  {
+    "id": 434,
+    "question": "Một lượng khí lí tưởng được giãn từ thể tích V₁ đến thể tích V₂=3V₁. Xác định quá trình mà lượng khí thực hiện công ít nhất dựa vào đồ thị biểu diễn công thực hiện trên hệ tọa độ p–V?",
+    "type": "reviewMC",
+    "options": [
+      "Trong quá trình giãn đẳng áp.",
+      "Trong quá trình giãn đẳng nhiệt.",
+      "Trong quá trình giãn đẳng áp rồi giãn đẳng nhiệt.",
+      "Trong quá trình giãn đẳng nhiệt rồi giãn đẳng áp."
+    ],
+    "answer": null,
+    "explanation": "Công khí thực hiện là diện tích dưới đường biểu diễn trên p–V. Tuy nhiên PDF không kèm đồ thị hoặc các trạng thái đầu/cuối tương ứng để so sánh các đường và diện tích; không thể xác định duy nhất lựa chọn chỉ từ V₂=3V₁.",
+    "note": "review: câu gốc nói “dựa vào đồ thị” nhưng trang 115 chỉ có danh sách đáp án, không có đồ thị kèm theo. Không tự gán đáp án.",
+    "status": "review",
+    "diagram": "pv_compare"
+  },
+  {
+    "id": 435,
+    "question": "Một lượng khí lí tưởng được nén từ thể tích V₁ đến thể tích V₂ (V₂<V₁). Xác định quá trình nào trong các quá trình sau lượng khí thực hiện công nhiều nhất dựa vào đồ thị biểu diễn công thực hiện trên hệ tọa độ p–V?",
+    "type": "reviewMC",
+    "options": [
+      "Trong quá trình nén đoạn nhiệt.",
+      "Trong quá trình làm lạnh đẳng áp rồi nén đoạn nhiệt.",
+      "Trong quá trình nén đoạn nhiệt rồi làm lạnh đẳng áp.",
+      "Trong quá trình làm lạnh đẳng áp."
+    ],
+    "answer": null,
+    "explanation": "Công khí thực hiện trong nén là âm; độ lớn/công đại số phụ thuộc diện tích và đường đi trên p–V. Thiếu đồ thị và điều kiện các trạng thái trung gian nên không thể xếp hạng các lựa chọn một cách chắc chắn.",
+    "note": "review: PDF không cung cấp đồ thị được dẫn chiếu, cũng không cho áp suất/trạng thái chuyển tiếp. Không tự tạo đáp án.",
+    "status": "review",
+    "diagram": "pv_compare"
+  },
+  {
+    "id": 436,
+    "question": "Xác định hệ thức đúng với nguyên lí I nhiệt động lực học của quá trình làm nóng đẳng áp?",
+    "type": "mc",
+    "options": [
+      "ΔU = A + Q với ΔU > 0; Q > 0; A < 0.",
+      "ΔU = A + Q với ΔU > 0; Q > 0; A > 0.",
+      "ΔU = A + Q với ΔU > 0; Q < 0; A < 0.",
+      "ΔU = A + Q với ΔU < 0; Q < 0; A < 0."
+    ],
+    "answer": 0,
+    "explanation": "Làm nóng đẳng áp làm nhiệt độ và nội năng tăng nên ΔU>0; hệ nhận nhiệt nên Q>0; khí giãn nở và sinh công nên công hệ nhận A<0. Chọn A.",
+    "note": "Theo quy ước công A dương khi hệ nhận công.",
+    "status": "verified",
+    "diagram": "piston"
+  },
+  {
+    "id": 437,
+    "question": "Cho 16 g khí Oxi ở nhiệt độ 27°C, áp suất 1 atm. Sau khi hơ nóng đẳng tích khối khí lên 3 atm. Xác định nhiệt lượng cần cung cấp cho khí và độ tăng nội năng của khí?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "n=m/M=16/32=0,5 mol. Đẳng tích nên p/T không đổi: T₂/T₁=p₂/p₁=3; T₁≈300 K, T₂≈900 K, ΔT≈600 K. Với O₂ coi là khí hai nguyên tử ở nhiệt độ thường, i=5, Cv=(5/2)R. Vì đẳng tích A=0 nên Q=ΔU=nCvΔT=0,5×(5/2)×8,314×600≈6,24×10³ J.",
+    "answerText": "Q = ΔU ≈ 6,24 kJ.",
+    "note": "Đề không nêu R; dùng R=8,314 J·mol⁻¹·K⁻¹. O₂ lấy i=5, bỏ qua dao động phân tử ở nhiệt độ này.",
+    "status": "verified",
+    "diagram": "piston",
+    "target": 6235,
+    "tolerance": 35
+  },
+  {
+    "id": 438,
+    "question": "Cho 7 g khí Nitơ ở thể tích 5 lít, nhiệt độ 27°C được đun nóng đẳng áp sao cho nhiệt độ tuyệt đối tăng lên gấp đôi. Xác định độ lớn công khí thực hiện được?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "n=m/M=7/28=0,25 mol. T₁≈300 K, T₂=2T₁ nên ΔT=300 K. Công khí thực hiện trong đẳng áp W′=pΔV=nRΔT=0,25×8,314×300≈623,6 J.",
+    "answerText": "W′ ≈ 624 J.",
+    "note": "Dùng R=8,314 J·mol⁻¹·K⁻¹; nhiệt độ ban đầu 27°C≈300 K.",
+    "status": "verified",
+    "diagram": "piston",
+    "target": 623.6,
+    "tolerance": 3
+  },
+  {
+    "id": 439,
+    "question": "Cho 3 g khí hiđrô (M=2 g/mol) được nén đoạn nhiệt từ 300 K đến 600 K. Xác định công khối khí nhận được trong quá trình này gần bằng?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "n=3/2=1,5 mol. Đoạn nhiệt Q=0 nên công khí nhận A=ΔU=nCvΔT. Với H₂ hai nguyên tử, Cv=(5/2)R. A=1,5×(5/2)×8,314×(600−300)≈9,35×10³ J.",
+    "answerText": "A ≈ 9,35 kJ (công khí nhận).",
+    "note": "Giả sử H₂ có i=5 ở khoảng nhiệt độ đã cho; dùng R=8,314 J·mol⁻¹·K⁻¹.",
+    "status": "verified",
+    "diagram": "insulated",
+    "target": 9350,
+    "tolerance": 60
+  },
+  {
+    "id": 440,
+    "question": "Một mol khí Oxy giãn đẳng nhiệt ở T=310 K từ thể tích V₁=12 lít đến V₂=19 lít. Xác định công của khí thực hiện được trong quá trình đó?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Giãn đẳng nhiệt khí lí tưởng: W′=nRT ln(V₂/V₁). Thay n=1 mol, T=310 K, V₂/V₁=19/12: W′=1×8,314×310×ln(19/12)≈1,184×10³ J.",
+    "answerText": "W′ ≈ 1,18 kJ.",
+    "note": "Công hỏi là công khí thực hiện (dương khi giãn nở); dùng R=8,314 J·mol⁻¹·K⁻¹.",
+    "status": "verified",
+    "diagram": "pv_isotherm",
+    "target": 1184.4,
+    "tolerance": 8
+  },
+  {
+    "id": 441,
+    "question": "Một lượng không khí nóng được chứa trong một xilanh cách nhiệt đặt nằm ngang có pit-tông có thể dịch chuyển được. Không khí nóng giãn nở đẩy pit-tông dịch chuyển. Xác định độ biến thiên nội năng của khí nếu không khí nóng thực hiện một công có độ lớn là 2000 J?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Xilanh cách nhiệt nên Q=0. Khí giãn nở và thực hiện công 2000 J, do đó công khí nhận A=−2000 J. Theo ΔU=A+Q, ΔU=−2000 J.",
+    "answerText": "ΔU = −2000 J.",
+    "note": "Dùng quy ước A dương khi hệ nhận công; khí đang sinh công nên A âm.",
+    "status": "verified",
+    "diagram": "insulated",
+    "target": -2000,
+    "tolerance": 5
+  },
+  {
+    "id": 442,
+    "question": "Trong một quá trình nung nóng đẳng áp ở áp suất 1,5×10⁵ Pa, một chất khí tăng thể tích từ 40 dm³ đến 60 dm³ và tăng nội năng một lượng là 4500 J. Xác định nhiệt lượng chất khí nhận được?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "ΔV=20 dm³=0,020 m³. Công khí thực hiện W′=pΔV=1,5×10⁵×0,020=3000 J, nên công khí nhận A=−3000 J. Từ ΔU=A+Q: Q=ΔU−A=4500−(−3000)=7500 J.",
+    "answerText": "Q = 7,50 kJ.",
+    "note": "Chuyển đổi dm³ sang m³ trước khi tính công; khí nhận nhiệt Q>0.",
+    "status": "verified",
+    "diagram": "piston",
+    "target": 7500,
+    "tolerance": 30
+  },
+  {
+    "id": 443,
+    "question": "Khi truyền nhiệt lượng 10⁷ J cho khí trong một xilanh hình trụ thì khí nở ra đẩy pit-tông lên làm thể tích của khí tăng thêm 0,5 m³. Biết áp suất của khí là 8×10⁶ N/m² và coi áp suất này không đổi trong quá trình khí thực hiện công. Xác định độ biến thiên nội năng của khí?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Khí nhận nhiệt Q=10⁷ J. Công khí thực hiện W′=pΔV=8×10⁶×0,5=4×10⁶ J, nên công khí nhận A=−4×10⁶ J. Do ΔU=A+Q, ta có ΔU=−4×10⁶+10⁷=6×10⁶ J.",
+    "answerText": "ΔU = 6,0 MJ.",
+    "note": "Các số mũ 10⁷ và 8×10⁶ được xác nhận trực tiếp từ ảnh trang 117 của PDF.",
+    "status": "verified",
+    "diagram": "piston",
+    "target": 6000000,
+    "tolerance": 30000
+  },
+  {
+    "id": 444,
+    "question": "Một mol khí Oxi chịu một quá trình nén đẳng nhiệt từ trạng thái có áp suất 2,1 at, thể tích 150 lít tới trạng thái có áp suất 6 at. Xác định nhiệt lượng khối khí trao đổi với môi trường bên ngoài xấp xỉ?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Đẳng nhiệt nên ΔU=0 và Q bằng công khí thực hiện. Với p₁V₁=nRT, Q=nRT ln(p₁/p₂)=p₁V₁ ln(p₁/p₂). Đổi 1 at≈98066,5 Pa: p₁V₁=2,1×98066,5×0,150≈30,89 kJ. Q≈30,89×ln(2,1/6)≈−32,4 kJ: khí tỏa nhiệt.",
+    "answerText": "Q ≈ −33,5 kJ (khí truyền nhiệt ra ngoài).",
+    "note": "conditional: hiểu “at” là atmosphere kỹ thuật (1 at≈98066,5 Pa) và “150 lít” đúng như trang 117. Nếu dùng nhầm atm=101325 Pa, đáp số sẽ lệch khoảng 3,3%.",
+    "status": "conditional",
+    "diagram": "pv_isotherm",
+    "target": -32430,
+    "tolerance": 250
+  },
+  {
+    "id": 445,
+    "question": "Một lượng khí được truyền một nhiệt lượng 120 J thì nở ra sinh công 40 J đẩy pit-tông đi lên. Xác định độ biến thiên nội năng của lượng khí là?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Khí nhận nhiệt Q=+120 J. Khí giãn nở và sinh công W′=40 J nên công khí nhận A=−40 J. Theo ΔU=A+Q=−40+120=80 J.",
+    "answerText": "ΔU = 80 J.",
+    "note": "“Được truyền một nhiệt lượng” được hiểu là hệ nhận nhiệt; “sinh công” là hệ thực hiện công.",
+    "status": "verified",
+    "diagram": "piston",
+    "target": 80,
+    "tolerance": 2
+  },
+  {
+    "id": 446,
+    "question": "Cho 2 mol khí ôxy giãn đẳng nhiệt ở nhiệt độ 300 K, làm thể tích khí tăng từ 10 lít đến 25 lít. Xác định độ lớn công mà khối khí thực hiện trong quá trình đó?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "W′=nRT ln(V₂/V₁)=2×8,314×300×ln(25/10)≈4,571×10³ J.",
+    "answerText": "|W′| ≈ 4,57 kJ.",
+    "note": "Giãn nở nên công khí thực hiện dương; đề hỏi độ lớn.",
+    "status": "verified",
+    "diagram": "pv_isotherm",
+    "target": 4571,
+    "tolerance": 30
+  },
+  {
+    "id": 447,
+    "question": "Đun nóng đẳng tích 0,5 kmol khí nitơ. Biết nhiệt độ ban đầu của khối khí là 87°C và độ biến thiên nội năng của khí là 1662 kJ. Xác định nhiệt độ khối khí sau khi đun nóng?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "n=0,5 kmol=500 mol; T₁≈87+273=360 K. Với N₂ hai nguyên tử, Cv=(5/2)R. ΔU=nCvΔT nên ΔT=1,662×10⁶/[500×(5/2)×8,314]≈159,9 K. T₂≈360+159,9≈520 K, tương đương khoảng 247°C.",
+    "answerText": "T₂ ≈ 520 K (khoảng 247°C).",
+    "note": "N₂ lấy i=5; dùng R=8,314 J·mol⁻¹·K⁻¹. Quá trình đẳng tích không làm phát sinh công thể tích.",
+    "status": "verified",
+    "diagram": "piston",
+    "target": 520,
+    "tolerance": 4
+  },
+  {
+    "id": 448,
+    "question": "Một lượng khí truyền một nhiệt lượng 120 J đồng thời khí nén xuống nhận công 200 J. Xác định độ biến thiên nội năng của lượng khí là?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Cụm “khí truyền một nhiệt lượng 120 J” được hiểu là khí tỏa nhiệt: Q=−120 J. Khí bị nén và nhận công A=+200 J. Do đó ΔU=A+Q=200−120=80 J.",
+    "answerText": "ΔU = 80 J.",
+    "note": "Dấu nhiệt được xác định theo chủ ngữ trong đề: khí truyền nhiệt ra môi trường nên Q âm. Nếu hiểu ngược là khí nhận nhiệt, kết quả sẽ khác.",
+    "status": "verified",
+    "diagram": "energy",
+    "target": 80,
+    "tolerance": 2
+  },
+  {
+    "id": 449,
+    "question": "Một khí lí tưởng chịu một quá trình nén đoạn nhiệt từ trạng thái có áp suất 0,51 atm, thể tích 10⁴ lít tới trạng thái có áp suất 12,8 atm và thể tích 10³ lít. Tính toán số bậc tự do của chất khí đó?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Đoạn nhiệt: p₁V₁^γ=p₂V₂^γ. Vì V₁/V₂=10 nên γ=ln(p₂/p₁)/ln(V₁/V₂)=ln(12,8/0,51)/ln(10)≈1,400. Với γ=(i+2)/i, i=2/(γ−1)≈5.",
+    "answerText": "i ≈ 5 bậc tự do.",
+    "note": "Các số mũ 10⁴ L và 10³ L được xác nhận từ ảnh PDF trang 119.",
+    "status": "verified",
+    "diagram": "pv_adiabatic",
+    "target": 5,
+    "tolerance": 0.15
+  },
+  {
+    "id": 450,
+    "question": "Trong một quá trình nung nóng đẳng áp ở áp suất 1,5×10⁵ Pa, một chất khí tăng thể tích từ 40 dm³ đến 60 dm³ và tăng nội năng một lượng là 4500 J. Tính toán bậc tự do của phân tử chất khí?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Đẳng áp: công khí thực hiện W′=pΔV=1,5×10⁵×0,020=3000 J. Với khí lí tưởng, ΔU=nCvΔT=(i/2)nRΔT; còn W′=nRΔT. Do đó ΔU/W′=i/2, suy ra i=2×4500/3000=3.",
+    "answerText": "i = 3 bậc tự do.",
+    "note": "Bài toán xác định i mà không cần biết riêng n hoặc ΔT vì các đại lượng triệt tiêu trong tỉ số.",
+    "status": "verified",
+    "diagram": "dof",
+    "target": 3,
+    "tolerance": 0.05
+  },
+  {
+    "id": 451,
+    "question": "Cho 2 kmol khí lí tưởng được nung nóng đẳng tích từ 17°C đến 67°C, khi đó khối khí hấp thụ một nhiệt lượng là 2493 kJ. Tính toán giá trị của hằng số Poisson γ?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "n=2 kmol=2000 mol; ΔT=50 K. Đẳng tích Q=ΔU=nCvΔT nên Cv=2,493×10⁶/(2000×50)≈24,93 J·mol⁻¹·K⁻¹≈3R. Suy ra i≈6 và γ=(i+2)/i=8/6=4/3≈1,33.",
+    "answerText": "γ ≈ 1,33 (4/3).",
+    "note": "Dùng R≈8,314 J·mol⁻¹·K⁻¹; kết quả dữ kiện cho Cv≈3R.",
+    "status": "verified",
+    "diagram": "dof",
+    "target": 1.3333,
+    "tolerance": 0.02
+  },
+  {
+    "id": 452,
+    "question": "Cho 16 g khối khí Oxy O₂ (M=32 g/mol) được coi là khí lý tưởng thực hiện quá trình nén đoạn nhiệt; biết ở trạng thái 2 có nhiệt độ 57°C, trong quá trình nén đoạn nhiệt áp suất tăng 2 lần. Tính toán công hệ nhận được?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "n=16/32=0,5 mol. Với O₂ hai nguyên tử, γ=7/5=1,4 và Cv=(5/2)R. Trong đoạn nhiệt T₂/T₁=(p₂/p₁)^((γ−1)/γ)=2^(2/7). T₂=330,15 K nên T₁=T₂/2^(2/7)≈270,8 K. Công hệ nhận A=ΔU=nCv(T₂−T₁)≈0,5×(5/2)×8,314×59,3≈616 J.",
+    "answerText": "A ≈ 616 J.",
+    "note": "Giả sử O₂ có i=5 (bỏ qua dao động), dùng T₂=57+273,15 K và γ=1,4.",
+    "status": "verified",
+    "diagram": "insulated",
+    "target": 616,
+    "tolerance": 8
+  },
+  {
+    "id": 453,
+    "question": "Một mol khối khí Hiđrô ở nhiệt độ 57°C, thể tích 10 lít được giãn nở đoạn nhiệt tới thể tích gấp đôi. Tính toán độ biến thiên nội năng của lượng khí?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "H₂ hai nguyên tử có γ=1,4 và Cv=(5/2)R. Đoạn nhiệt TV^(γ−1)=const nên T₂=T₁(V₁/V₂)^0,4≈330,15×2^(−0,4)≈250,1 K. ΔU=nCv(T₂−T₁)=1×(5/2)×8,314×(250,1−330,15)≈−1,66 kJ.",
+    "answerText": "ΔU ≈ −1,66 kJ.",
+    "note": "Giả sử H₂ có i=5 ở nhiệt độ đã cho; giãn đoạn nhiệt làm khí lạnh đi.",
+    "status": "verified",
+    "diagram": "insulated",
+    "target": -1661,
+    "tolerance": 20
+  },
+  {
+    "id": 454,
+    "question": "Một khối khí chiếm thể tích 15 lít ở áp suất 1,5 at và nhiệt độ 350 K. Nén đoạn nhiệt khối khí tới thể tích 5 lít. Biết khí là lí tưởng có γ=1,4. Tính toán áp suất và nhiệt độ cuối quá trình?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "V₁/V₂=15/5=3. Đoạn nhiệt pV^γ=const nên p₂=p₁(V₁/V₂)^γ=1,5×3^1,4≈6,98 at. Từ TV^(γ−1)=const: T₂=T₁(V₁/V₂)^(γ−1)=350×3^0,4≈543 K.",
+    "answerText": "p₂ ≈ 6,98 at; T₂ ≈ 543 K.",
+    "note": "Trong PDF ký tự “1,5 at” có thể bị trích xuất thành “l,5 at”; hiểu là 1,5 at. Nhập một giá trị để đối chiếu áp suất (at), hoặc nhập cả hai giá trị theo thứ tự p₂; T₂ (ví dụ: 6.98; 543).",
+    "status": "verified",
+    "diagram": "pv_adiabatic",
+    "targetValues": [
+      6.98,
+      543
+    ],
+    "targetTolerances": [
+      0.05,
+      3
+    ]
+  },
+  {
+    "id": 455,
+    "question": "Cho 10 mol một khối khí có thể tích 200 lít khi áp suất là 120 kPa được giãn đẳng nhiệt tới khi thể tích tăng gấp 4 lần. Sau đó đốt nóng đẳng tích sao cho áp suất của nó ở trạng thái cuối bằng áp suất ở trạng thái đầu. Tính toán tổng công mà hệ thực hiện được trong cả hai quá trình?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Quá trình 1 đẳng nhiệt: W′₁=nRT ln(V₂/V₁)=p₁V₁ln4 vì nRT=p₁V₁. p₁V₁=120000×0,200=24000 J nên W′₁≈24000×1,3863≈33,27 kJ. Quá trình 2 đẳng tích nên W′₂=0. Tổng công hệ thực hiện W′≈33,27 kJ.",
+    "answerText": "W′total ≈ 33,3 kJ.",
+    "note": "Công hỏi là công hệ thực hiện, nên lấy dấu dương cho quá trình giãn nở.",
+    "status": "verified",
+    "diagram": "cycle"
+  },
+  {
+    "id": 456,
+    "question": "Một hệ gồm một lượng khí O₂ không đổi, ban đầu có thể tích 200 lít, áp suất 2×10⁵ Pa, ở nhiệt độ T₁. Cho lượng khí thực hiện hai quá trình: 1→2 nén đẳng nhiệt để thể tích giảm 4 lần; 2→3 đun nóng đẳng tích để áp suất tăng lên đến 6 atm. Tính toán nhiệt lượng hệ trao đổi với môi trường trong cả hai quá trình?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Theo dữ kiện áp suất ban đầu 2×10⁵ Pa và V₂=V₁/4, trạng thái 2 có p₂=8×10⁵ Pa≈7,9 atm. Đề lại nói đun nóng đẳng tích đến 6 atm, nhỏ hơn p₂, nên mâu thuẫn với chữ “đun nóng” và “áp suất tăng”. Nếu vẫn lấy p₃=6 atm làm áp suất cuối, có thể tính Q₁₂=p₁V₁ln(1/4)≈−55,45 kJ; Q₂₃=(5/2)V₂(p₃−p₂)≈−24,01 kJ; Qtotal≈−79,46 kJ (hệ thực tế phải nguội ở bước 2→3).",
+    "answerText": "Theo cách dùng p₃=6 atm bất chấp câu “đun nóng”: Qtotal ≈ −79,5 kJ. Không coi đây là đáp án chắc chắn.",
+    "note": "review: p₂=4p₁=8×10⁵ Pa lớn hơn 6 atm. Mệnh đề “đun nóng”/“áp suất tăng” không phù hợp với dữ kiện. Tính số chỉ có tính minh họa nếu giữ nguyên p₃=6 atm.",
+    "status": "review",
+    "diagram": "cycle"
+  },
+  {
+    "id": 457,
+    "question": "Một chất khí chiếm thể tích 200 lít khi áp suất là 500 kPa được giãn đẳng nhiệt thể tích lớn gấp 6 lần và sau đó được đốt nóng đẳng tích sao cho áp suất của nó ở trạng thái cuối bằng áp suất ở trạng thái đầu. Trong cả hai quá trình này khí nhận nhiệt lượng 1,43 MJ. Tính toán hệ số bậc tự do của chất khí?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "p₁V₁=500000×0,200=100000 J. Quá trình đẳng nhiệt: Q₁=p₁V₁ln6≈179176 J. Sau giãn đẳng nhiệt, p₂=p₁/6; đẳng tích đến p₃=p₁ nên T₃=6T₂ và Q₂=ΔU=(i/2)nR(5T₂)=(5i/12)p₁V₁. Tổng Q=1,43×10⁶ J. Suy ra i=(Q−Q₁)×12/(5p₁V₁)≈30,0.",
+    "answerText": "i ≈ 30.",
+    "note": "Dùng tổng nhiệt lượng nhận là Q₁+Q₂=1,43 MJ; đây là mô hình khí lí tưởng với i suy ra từ dữ kiện.",
+    "status": "verified",
+    "diagram": "cycle",
+    "target": 30,
+    "tolerance": 1
+  },
+  {
+    "id": 458,
+    "question": "Cho 0,25 mol khí ôxy giãn đoạn nhiệt để áp suất giảm đi 4 lần và sau đó nén đẳng nhiệt tới áp suất ban đầu. Nhiệt độ ở trạng thái đầu của khối khí là 450 K. Tính toán công mà khối khí nhận được trong cả hai quá trình?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Với O₂ hai nguyên tử, γ=1,4. Sau giãn đoạn nhiệt p₂/p₁=1/4 nên T₂=T₁(1/4)^((γ−1)/γ)=450×4^(−2/7)≈302,9 K. Công hệ nhận ở bước đoạn nhiệt A₁=ΔU=nCv(T₂−T₁)≈−764,8 J. Bước nén đẳng nhiệt đến p₁ có V₂/V₃=4 nên A₂=nRT₂ln4≈872,6 J. Tổng A=A₁+A₂≈107,8 J.",
+    "answerText": "A nhận tổng ≈ +108 J.",
+    "note": "Giả sử O₂ có i=5, γ=1,4. Tổng công nhận có thể dương dù bước đầu là giãn đoạn nhiệt.",
+    "status": "verified",
+    "diagram": "cycle",
+    "target": 108,
+    "tolerance": 8
+  },
+  {
+    "id": 459,
+    "question": "Cho 14 g khí N₂ (M=28 g/mol) giãn đoạn nhiệt để thể tích tăng lên 3 lần và sau đó nén đẳng nhiệt tới thể tích ban đầu. Nhiệt độ ở trạng thái đầu của khối khí là 137°C. Tính toán công của hệ thực hiện được trong cả hai quá trình?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "n=14/28=0,5 mol; T₁≈410 K; với N₂, γ=1,4 và Cv=(5/2)R. Sau giãn đoạn nhiệt V₂=3V₁ nên T₂=T₁/3^0,4≈263,9 K. Công khí thực hiện ở bước 1 là W′₁=nCv(T₁−T₂)≈1515 J. Bước nén đẳng nhiệt về V₁: W′₂=nRT₂ln(V₁/V₂)=nRT₂ln(1/3)≈−1207 J. Tổng W′≈309 J.",
+    "answerText": "W′total ≈ +309 J.",
+    "note": "Giả sử N₂ có i=5; công của hệ thực hiện dương khi giãn nở và âm khi nén.",
+    "status": "verified",
+    "diagram": "cycle",
+    "target": 309,
+    "tolerance": 15
+  },
+  {
+    "id": 460,
+    "question": "Cho 1,2 kmol khí lí tưởng ở nhiệt độ 600 K được làm lạnh đẳng tích tới khi áp suất giảm đi năm lần. Sau đó, khí được giãn đẳng áp sao cho nhiệt độ của nó ở trạng thái cuối bằng nhiệt độ ban đầu. Tính toán giá trị gần đúng nhiệt lượng mà khí đã hấp thụ trong cả hai quá trình?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Đẳng tích: T₂=T₁/5=120 K; Q₁=nCv(120−600) (âm). Đẳng áp sau đó từ 120 K lên 600 K: Q₂=nCp(600−120) (dương). Cộng hai nhiệt lượng: Qtotal=nR(600−120), vì Cp−Cv=R. Với n=1,2 kmol=1200 mol: Qtotal=1200×8,314×480≈4,79×10⁶ J.",
+    "answerText": "Qtotal ≈ +4,79 MJ (nhiệt lượng thuần hệ nhận).",
+    "note": "Không cần biết i riêng vì khi cộng hai quá trình, phần Cv triệt tiêu; dùng R=8,314 J·mol⁻¹·K⁻¹.",
+    "status": "verified",
+    "diagram": "cycle",
+    "target": 4789000,
+    "tolerance": 40000
+  },
+  {
+    "id": 461,
+    "question": "Cho 7 gam khí Nitơ N₂ được coi là khí lí tưởng thực hiện quá trình làm nóng đẳng tích để áp suất tăng lên 2 lần; sau đó giãn nở đẳng áp để thể tích tăng lên 3 lần. Biết ban đầu khí có nhiệt độ 177°C, áp suất 2 at. Tính toán nhiệt lượng hệ nhận được trong cả hai quá trình?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "n=7/28=0,25 mol; T₁≈450 K. Đẳng tích áp suất tăng 2 lần nên T₂=900 K, ΔT₁=450 K. Sau đó đẳng áp thể tích tăng 3 lần nên T₃=3T₂=2700 K, ΔT₂=1800 K. Với N₂, Cv=(5/2)R, Cp=(7/2)R. Qtotal=nCvΔT₁+nCpΔT₂≈0,25×(5/2)R×450+0,25×(7/2)R×1800≈15,4 kJ.",
+    "answerText": "Qtotal ≈ 15,4 kJ.",
+    "note": "Giả sử N₂ có i=5; dùng 177°C≈450 K.",
+    "status": "verified",
+    "diagram": "cycle",
+    "target": 15434,
+    "tolerance": 120
+  },
+  {
+    "id": 462,
+    "question": "Cho 16 g khí Oxi (M=32 g/mol) ở nhiệt độ 550 K được làm giãn nở đẳng áp tới khi áp suất tăng lên 3 lần. Sau đó, khí được làm lạnh đẳng tích đến áp suất giảm đi một nửa. Tính toán giá trị nhiệt lượng mà khí đã hấp thụ trong cả hai quá trình?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "Dữ kiện mô tả có mâu thuẫn: “giãn nở đẳng áp” nghĩa là áp suất không đổi, không thể “áp suất tăng lên 3 lần”. Nếu giả sử ý định là thể tích tăng gấp 3 ở bước đẳng áp, thì T₂=3T₁=1650 K; làm lạnh đẳng tích đến áp suất còn một nửa thì T₃=825 K. Với n=0,5 mol O₂, Cv=(5/2)R, Cp=(7/2)R: Q₁=nCp(1650−550)≈16,0 kJ; Q₂=nCv(825−1650)≈−8,57 kJ; Qtotal≈+7,43 kJ.",
+    "answerText": "Chỉ dưới giả định “thể tích tăng gấp 3” ở bước đẳng áp: Qtotal ≈ +7,43 kJ. Không có đáp số duy nhất theo nguyên văn.",
+    "note": "review: không thể đồng thời giữ “đẳng áp” và “áp suất tăng 3 lần”. Cần kiểm tra lại đề gốc trước khi dùng con số giả định.",
+    "status": "review",
+    "diagram": "cycle"
+  },
+  {
+    "id": 463,
+    "question": "Cho 1 g khối khí Hiđrô H₂ (M=2 g/mol) được coi là khí lý tưởng, nhiệt độ 37°C thực hiện quá trình giãn nở đẳng áp đến khi thể tích tăng 3 lần. Sau đó nén đoạn nhiệt về thể tích ban đầu. Tính toán độ biến thiên nội năng của hệ trong cả hai quá trình?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "n=1/2=0,5 mol; T₁≈310 K. Đẳng áp tăng thể tích 3 lần nên T₂=3T₁≈930 K. Nén đoạn nhiệt về V₃=V₁: T₂V₂^(γ−1)=T₃V₃^(γ−1), với H₂ γ=1,4, nên T₃=T₂×3^0,4≈1444 K. ΔUtotal=nCv(T₃−T₁)=0,5×(5/2)R×(1444−310)≈11,78 kJ.",
+    "answerText": "ΔUtotal ≈ +11,8 kJ.",
+    "note": "Giả sử H₂ có i=5, γ=1,4; lấy 37°C≈310 K.",
+    "status": "verified",
+    "diagram": "cycle",
+    "target": 11778,
+    "tolerance": 100
+  },
+  {
+    "id": 464,
+    "question": "Cho 7 g khí Nitơ N₂ (M=28 g/mol) được coi là khí lý tưởng thực hiện các quá trình: 1→2 làm lạnh đẳng tích; 2→3 nén đẳng nhiệt về áp suất bằng áp suất ban đầu. Biết ở trạng thái 1 khối khí có nhiệt độ 27°C, trong quá trình làm lạnh đẳng tích áp suất giảm 2 lần. Tính toán nhiệt lượng hệ truyền ra môi trường được trong cả hai quá trình?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "n=7/28=0,25 mol; T₁≈300 K. Đẳng tích giảm áp suất một nửa nên T₂=150 K. Nhiệt lượng bước 1: Q₁=nCv(T₂−T₁)=0,25×(5/2)R×(−150)≈−779 J. Bước 2 đẳng nhiệt ở 150 K; để áp suất tăng gấp đôi về p₁ thì V₃=V₂/2. Q₂=nRT₂ln(V₃/V₂)=0,25×R×150×ln(1/2)≈−216 J. Qtotal≈−996 J, tức hệ truyền ra khoảng 996 J.",
+    "answerText": "Nhiệt lượng truyền ra môi trường ≈ 996 J.",
+    "note": "Giả sử N₂ có i=5; cụm “nhiệt lượng hệ truyền ra” hỏi độ lớn nhiệt tỏa ra, trong khi Q có dấu âm.",
+    "status": "verified",
+    "diagram": "cycle",
+    "target": 996,
+    "tolerance": 12
+  },
+  {
+    "id": 465,
+    "question": "Cho 2 g khối khí Hiđrô H₂ (M=2 g/mol) được coi là khí lý tưởng, nhiệt độ 27°C thực hiện quá trình nén đoạn nhiệt đến khi thể tích giảm đi một nửa. Sau đó nén đẳng áp để thể tích giảm đi 4 lần so với thể tích ban đầu. Tính toán độ biến thiên nội năng của hệ trong cả hai quá trình?",
+    "type": "manual",
+    "options": [],
+    "answer": null,
+    "explanation": "n=1 mol; T₁≈300 K. Bước 1 nén đoạn nhiệt V₂=V₁/2: T₂=T₁(V₁/V₂)^0,4=300×2^0,4≈395,9 K. Bước 2 nén đẳng áp đến V₃=V₁/4, tức V₃=V₂/2 nên T₃=T₂/2≈197,9 K. Độ biến thiên nội năng toàn quá trình chỉ phụ thuộc trạng thái đầu-cuối: ΔU=nCv(T₃−T₁)=1×(5/2)R×(197,9−300)≈−2,12 kJ.",
+    "answerText": "ΔUtotal ≈ −2,12 kJ.",
+    "note": "Giả sử H₂ có i=5, γ=1,4; đọc “giảm đi 4 lần so với thể tích ban đầu” là V₃=V₁/4.",
+    "status": "verified",
+    "diagram": "cycle",
+    "target": -2122,
+    "tolerance": 25
+  }
+];
+let index=0;
+const attempts={};
+const solved=new Set();
+const statusNames={verified:'Đã kiểm chứng',conditional:'Có giả định',review:'Cần rà soát'};
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function statusName(s){return statusNames[s]||s;}
+function svgWrap(body,label='Sơ đồ nhiệt động lực học'){return `<svg viewBox="0 0 600 280" role="img" aria-label="${esc(label)}"><defs>
+ <marker id="arrBlue" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#2563eb"/></marker>
+ <marker id="arrRed" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#dc2626"/></marker>
+ <marker id="arrGreen" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#059669"/></marker>
+ <marker id="arrOrange" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#d97706"/></marker>
+ </defs>${body}</svg>`;}
+function axesPV(){return `<path d="M75 22V235H555" stroke="#334155" stroke-width="3" fill="none"/><path d="M69 31l6 -10 6 10M545 229l10 6 -10 6" fill="#334155"/><text x="52" y="28" font-size="20" fill="#334155">p</text><text x="560" y="259" font-size="20" fill="#334155">V</text><text x="55" y="254" font-size="16" fill="#334155">O</text>`;}
+function getDiagram(q){
+ let b='';
+ switch(q.diagram){
+  case 'energy':
+   b=`<rect x="178" y="82" width="244" height="118" rx="22" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><text x="300" y="132" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">HỆ NHIỆT ĐỘNG</text><text x="300" y="160" text-anchor="middle" font-size="16" fill="#1e3a8a">nội năng U</text><path d="M300 22V75" stroke="#d97706" stroke-width="5" marker-end="url(#arrOrange)"/><text x="318" y="38" font-size="17" fill="#b45309">Q nhận vào (+)</text><path d="M300 250V207" stroke="#059669" stroke-width="5" marker-end="url(#arrGreen)"/><text x="320" y="246" font-size="17" fill="#047857">A nhận vào (+)</text><text x="300" y="279" text-anchor="middle" font-size="17" fill="#334155">ΔU = A + Q</text>`;
+   break;
+  case 'piston':
+   b=`<rect x="118" y="100" width="300" height="116" rx="4" fill="#e0f2fe" stroke="#2563eb" stroke-width="4"/><rect x="118" y="90" width="300" height="18" rx="2" fill="#64748b" stroke="#334155" stroke-width="2"/><path d="M118 90V58H418V90" fill="none" stroke="#334155" stroke-width="4"/><text x="270" y="161" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">KHÍ LÍ TƯỞNG</text><path d="M68 158H110" stroke="#d97706" stroke-width="5" marker-end="url(#arrOrange)"/><text x="30" y="143" font-size="17" fill="#b45309">Q</text><path d="M267 66V24" stroke="#059669" stroke-width="5" marker-end="url(#arrGreen)"/><text x="285" y="35" font-size="17" fill="#047857">pittông</text><path d="M438 118H510" stroke="#dc2626" stroke-width="4" marker-end="url(#arrRed)"/><text x="452" y="102" font-size="17" fill="#b91c1c">giãn nở</text><text x="300" y="254" text-anchor="middle" font-size="17" fill="#334155">A nhận: nén (+) · A nhận âm khi khí sinh công</text>`;
+   break;
+  case 'insulated':
+   b=`<rect x="138" y="70" width="300" height="142" rx="8" fill="#e0f2fe" stroke="#2563eb" stroke-width="4"/><path d="M125 70l13 13m-13 16l13 13m-13 16l13 13m-13 16l13 13m-13 16l13 13M438 70l13 13m-13 16l13 13m-13 16l13 13m-13 16l13 13m-13 16l13 13" stroke="#64748b" stroke-width="4"/><rect x="138" y="58" width="300" height="18" fill="#64748b"/><text x="288" y="137" font-size="22" text-anchor="middle" fill="#1e3a8a" font-weight="700">Q = 0</text><text x="288" y="164" font-size="16" text-anchor="middle" fill="#1e3a8a">hệ cách nhiệt</text><path d="M290 48V12" stroke="#059669" stroke-width="4" marker-end="url(#arrGreen)"/><text x="309" y="25" font-size="16" fill="#047857">A (công)</text><text x="290" y="250" text-anchor="middle" font-size="17" fill="#334155">Đoạn nhiệt: pVᵞ = hằng số</text>`;
+   break;
+  case 'heatbath':
+   b=`<rect x="176" y="76" width="244" height="130" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><text x="298" y="139" text-anchor="middle" font-size="22" fill="#1e3a8a" font-weight="700">HỆ KHÍ</text><rect x="22" y="101" width="105" height="82" rx="8" fill="#fde68a" stroke="#d97706" stroke-width="3"/><text x="74" y="135" text-anchor="middle" font-size="15" fill="#92400e">Nguồn</text><text x="74" y="156" text-anchor="middle" font-size="15" fill="#92400e">nhiệt</text><path d="M129 141H168" stroke="#d97706" stroke-width="5" marker-end="url(#arrOrange)"/><text x="143" y="119" font-size="15" fill="#b45309">Q</text><path d="M420 142H484" stroke="#2563eb" stroke-width="4" marker-end="url(#arrBlue)"/><text x="444" y="124" font-size="16" fill="#1d4ed8">môi trường</text><text x="298" y="245" text-anchor="middle" font-size="17" fill="#334155">Nhiệt tự truyền từ nóng sang lạnh</text>`;
+   break;
+  case 'dof':
+   b=`<g fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"><circle cx="95" cy="125" r="19"/><circle cx="290" cy="125" r="16"/><circle cx="326" cy="125" r="16"/><circle cx="485" cy="97" r="13"/><circle cx="520" cy="97" r="13"/><circle cx="485" cy="151" r="13"/><circle cx="520" cy="151" r="13"/></g><g stroke="#059669" stroke-width="3" fill="none"><path d="M95 90V45M75 125H30M110 110l28 -28" marker-end="url(#arrGreen)"/><path d="M274 95Q308 52 342 95" marker-end="url(#arrGreen)"/><path d="M290 152Q310 194 332 152" marker-end="url(#arrGreen)"/></g><text x="95" y="173" text-anchor="middle" font-size="16" fill="#334155">đơn nguyên tử</text><text x="308" y="173" text-anchor="middle" font-size="16" fill="#334155">lưỡng nguyên tử</text><text x="503" y="198" text-anchor="middle" font-size="16" fill="#334155">CH₄</text><text x="95" y="213" text-anchor="middle" font-size="18" fill="#1e3a8a">i = 3</text><text x="308" y="213" text-anchor="middle" font-size="18" fill="#1e3a8a">i = 5</text><text x="503" y="230" text-anchor="middle" font-size="18" fill="#1e3a8a">i = 6</text><text x="300" y="265" text-anchor="middle" font-size="15" fill="#475569">3 tịnh tiến + số bậc quay (bỏ qua dao động)</text>`;
+   break;
+  case 'state':
+   b=`<rect x="205" y="77" width="190" height="118" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><text x="300" y="126" text-anchor="middle" font-size="22" fill="#1e3a8a" font-weight="700">Trạng thái</text><text x="300" y="155" text-anchor="middle" font-size="17" fill="#1e3a8a">U = U(T,V,...)</text><path d="M70 137H190" stroke="#2563eb" stroke-width="4" marker-end="url(#arrBlue)"/><text x="128" y="118" text-anchor="middle" font-size="16" fill="#1d4ed8">trạng thái 1</text><path d="M410 137H530" stroke="#059669" stroke-width="4" marker-end="url(#arrGreen)"/><text x="470" y="118" text-anchor="middle" font-size="16" fill="#047857">trạng thái 2</text><text x="300" y="244" text-anchor="middle" font-size="17" fill="#334155">ΔU chỉ phụ thuộc đầu–cuối; A, Q phụ thuộc đường đi</text>`;
+   break;
+  case 'pv_413':
+   b=axesPV()+`<path d="M220 62V142" stroke="#dc2626" stroke-width="5" marker-end="url(#arrRed)"/><path d="M220 142H430" stroke="#2563eb" stroke-width="5" marker-end="url(#arrBlue)"/><text x="235" y="57" font-size="17" fill="#b91c1c">1</text><text x="198" y="164" font-size="17" fill="#1e3a8a">2</text><text x="442" y="164" font-size="17" fill="#1e3a8a">3</text><text x="130" y="89" font-size="15" fill="#b91c1c">V không đổi</text><text x="315" y="128" font-size="15" fill="#1d4ed8">p không đổi</text>`;
+   break;
+  case 'pv_adiabatic':
+   b=axesPV()+`<path d="M135 55 C205 78 270 143 465 213" stroke="#dc2626" stroke-width="5" fill="none"/><path d="M135 55 C220 80 310 126 465 174" stroke="#2563eb" stroke-width="4" fill="none" stroke-dasharray="8 6"/><text x="400" y="218" font-size="16" fill="#b91c1c">đoạn nhiệt</text><text x="410" y="164" font-size="16" fill="#1d4ed8">đẳng nhiệt</text><path d="M266 109l34 24" stroke="#dc2626" stroke-width="3" marker-end="url(#arrRed)"/><text x="100" y="42" font-size="17" fill="#334155">pVᵞ = const</text>`;
+   break;
+  case 'pv_isotherm':
+   b=axesPV()+`<path d="M125 54 C190 80 300 138 500 188" fill="none" stroke="#2563eb" stroke-width="5"/><path d="M260 105l43 21" stroke="#2563eb" stroke-width="3" marker-end="url(#arrBlue)"/><text x="340" y="88" font-size="18" fill="#1d4ed8">T không đổi</text><text x="325" y="215" font-size="15" fill="#475569">W′ = ∫p dV = nRT ln(V₂/V₁)</text>`;
+   break;
+  case 'pt_isotherm':
+   b=`<path d="M92 26V232H540" stroke="#334155" stroke-width="3" fill="none"/><text x="70" y="30" font-size="20" fill="#334155">p</text><text x="545" y="256" font-size="20" fill="#334155">T</text><path d="M300 202V66" stroke="#dc2626" stroke-width="5" marker-end="url(#arrRed)"/><text x="322" y="195" font-size="18" fill="#b91c1c">(1)</text><text x="322" y="65" font-size="18" fill="#b91c1c">(2)</text><text x="360" y="128" font-size="17" fill="#334155">T không đổi</text><text x="300" y="274" text-anchor="middle" font-size="16" fill="#475569">nén đẳng nhiệt: p tăng, V giảm</text>`;
+   break;
+  case 'cycle':
+   b=axesPV()+`<path d="M160 68 L450 68 L450 198 L160 198 Z" fill="#bfdbfe" fill-opacity=".35" stroke="#2563eb" stroke-width="4"/><path d="M285 68H370" stroke="#059669" stroke-width="4" marker-end="url(#arrGreen)"/><path d="M450 118V165" stroke="#059669" stroke-width="4" marker-end="url(#arrGreen)"/><path d="M330 198H225" stroke="#dc2626" stroke-width="4" marker-end="url(#arrRed)"/><path d="M160 165V105" stroke="#dc2626" stroke-width="4" marker-end="url(#arrRed)"/><g fill="#1e293b" font-size="17"><text x="142" y="55">1</text><text x="458" y="55">2</text><text x="458" y="217">3</text><text x="142" y="217">4</text></g><text x="300" y="145" text-anchor="middle" font-size="18" fill="#1e3a8a">diện tích = |W chu trình|</text>`;
+   break;
+  case 'pv_compare':
+   b=axesPV()+`<path d="M145 62 C230 76 330 123 490 191" fill="none" stroke="#2563eb" stroke-width="4"/><path d="M145 62 C220 104 320 164 490 221" fill="none" stroke="#dc2626" stroke-width="4" stroke-dasharray="8 5"/><text x="370" y="120" font-size="15" fill="#1d4ed8">đẳng nhiệt</text><text x="365" y="208" font-size="15" fill="#b91c1c">đường khác</text><text x="300" y="267" text-anchor="middle" font-size="15" fill="#475569">Thiếu đồ thị gốc để xác định diện tích từng đường</text>`;
+   break;
+  default:
+   b=`<rect x="170" y="72" width="260" height="130" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><text x="300" y="124" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">HỆ KHÍ LÍ TƯỞNG</text><text x="300" y="158" text-anchor="middle" font-size="18" fill="#1e3a8a">ΔU = A + Q</text><path d="M60 138H156" stroke="#d97706" stroke-width="4" marker-end="url(#arrOrange)"/><text x="65" y="118" font-size="15" fill="#b45309">Q</text><path d="M445 138H540" stroke="#059669" stroke-width="4" marker-end="url(#arrGreen)"/><text x="505" y="118" font-size="15" fill="#047857">A</text>`;
+ }
+ return svgWrap(b,`Minh họa câu ${q.id}`);
+}
+function updateSummary(){
+ const counts={verified:0,conditional:0,review:0};questions.forEach(q=>counts[q.status]++);
+ document.getElementById('summary').textContent=`Đã hoàn thành ${solved.size}/57 câu · Đang xem câu ${index+1}/57 (mã gốc ${questions[index].id}). Điểm trắc nghiệm/đáp số tự động: ${scoreCount()}.`;
+ document.getElementById('status-counts').innerHTML=`<span>verified: ${counts.verified}</span><span>conditional: ${counts.conditional}</span><span>review: ${counts.review}</span>`;
+}
+function scoreCount(){let n=0;for(const q of questions){if(q.type==='mc'&&attempts[q.id]===q.answer)n++;else if(q.type==='manual'&&solved.has(q.id)&&q.target!==undefined)n++;}return n;}
+function fmtExpected(q){if(q.answerText)return `<p><strong>Đáp án tham khảo:</strong> ${esc(q.answerText)}</p>`;return '';}
+function render(){
+ const q=questions[index],content=document.getElementById('question-content'),wasAnswered=attempts[q.id]!==undefined;
+ document.getElementById('progress-fill').style.width=((index+1)/questions.length*100)+'%';
+ let opts='';
+ if(q.type==='mc'){
+  const chosen=attempts[q.id];
+  opts='<div class="options">'+q.options.map((o,i)=>{let cls='opt',disabled=chosen!==undefined?'disabled':'';if(chosen!==undefined&&i===q.answer)cls+=' ok';if(chosen!==undefined&&i===chosen&&chosen!==q.answer)cls+=' no';return `<button class="${cls}" data-opt="${i}" ${disabled}><span class="l">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`;}).join('')+'</div>';
+ }else if(q.type==='reviewMC'){
+  opts='<div class="options">'+q.options.map((o,i)=>`<button class="opt" data-review="${i}" ${wasAnswered?'disabled':''}><span class="l">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('')+'</div><p class="note">Câu này được giữ ở chế độ rà soát; chọn một dòng chỉ để mở phần phân tích, không chấm đúng/sai.</p>';
+ }else{
+  const val=wasAnswered?attempts[q.id]:'';
+  opts=`<label class="hint" for="manual-answer">Nhập kết quả/công thức (xem hướng dẫn trong lời giải):</label><div class="manual-area"><input id="manual-answer" class="input-area" placeholder="Nhập đáp án..." value="${esc(val)}" ${wasAnswered?'disabled':''}><button id="check-manual" class="btn btn-primary" style="flex:0 0 auto" ${wasAnswered?'disabled':''}>Kiểm tra / Mở lời giải</button></div><p class="note">Với câu có đáp số số học, nhập giá trị gần đúng (có thể dùng số thập phân). Câu lý thuyết/tự luận không có đáp án số cứng sẽ được ghi nhận để bạn đối chiếu lời giải.</p>`;
+ }
+ let feedback='',fbClass='neutral';
+ if(wasAnswered){
+  if(q.type==='mc'){const ok=attempts[q.id]===q.answer;feedback=ok?`Chính xác! Đáp án ${'ABCD'[q.answer]}.`:`Chưa chính xác. Đáp án đúng: ${'ABCD'[q.answer]}.`;fbClass=ok?'good':'bad';}
+  else if(q.type==='reviewMC'){feedback='Đã mở phần rà soát. Tài liệu gốc thiếu đồ thị/dữ kiện nên hệ thống không kết luận đúng hoặc sai.';fbClass='neutral';}
+  else if(q.target!==undefined||q.targetValues){const ok=!!solved.has(q.id);feedback=ok?'Kết quả phù hợp với đáp số tham khảo trong sai số cho phép.':'Kết quả chưa khớp đáp số tham khảo trong sai số cho phép. Xem cách giải và giả định bên dưới.';fbClass=ok?'good':'bad';}
+  else{feedback='Đã ghi nhận câu trả lời. Câu này không có đáp án số cố định để chấm tự động; hãy đối chiếu đáp án tham khảo bên dưới.';fbClass='neutral';}
+ }
+ content.innerHTML=`<div class="meta"><span>📝 Câu ${index+1} / 57 · Mã câu gốc ${q.id}</span><span>Điểm: ${scoreCount()} · Hoàn thành: ${solved.size}/57</span></div><div class="q">${esc(q.question)}</div>${q.context?`<p class="note method-note">${esc(q.context)}</p>`:''}<div class="fig">${getDiagram(q)}</div>${opts}<div id="feedback" class="feedback ${fbClass}" style="${feedback?'display:block':''}">${esc(feedback)}</div><div id="explanation" class="exp ${wasAnswered?'on':''}"><h3>💡 Lời giải chi tiết</h3><p>${esc(q.explanation)}</p>${fmtExpected(q)}<p class="note" style="margin-top:10px"><strong>Trạng thái:</strong> <span class="status-pill ${q.status}">${statusName(q.status)}</span>${q.note?' · '+esc(q.note):''}</p></div>`;
+ if(q.type==='mc')content.querySelectorAll('[data-opt]').forEach(b=>b.addEventListener('click',()=>choose(Number(b.dataset.opt))));
+ else if(q.type==='reviewMC')content.querySelectorAll('[data-review]').forEach(b=>b.addEventListener('click',()=>openReview()));
+ else if(!wasAnswered)document.getElementById('check-manual').addEventListener('click',checkManual);
+ document.getElementById('btn-prev').disabled=index===0;
+ document.getElementById('btn-next').textContent=index===questions.length-1?'Hoàn thành ✓':'Câu Tiếp Theo →';
+ document.getElementById('question-select').value=String(index);
+ updateSummary();
+ if(window.MathJax?.typesetPromise)MathJax.typesetPromise([content]).catch(()=>{});
+}
+function choose(i){const q=questions[index];if(attempts[q.id]!==undefined)return;attempts[q.id]=i;if(i===q.answer)solved.add(q.id);render();}
+function openReview(){const q=questions[index];if(attempts[q.id]!==undefined)return;attempts[q.id]='reviewed';document.getElementById('feedback').style.display='block';document.getElementById('feedback').className='feedback neutral';document.getElementById('feedback').textContent='Đã mở phần rà soát. Tài liệu gốc thiếu đồ thị/dữ kiện nên hệ thống không kết luận đúng hoặc sai.';document.getElementById('explanation').classList.add('on');document.querySelectorAll('[data-review]').forEach(b=>b.disabled=true);updateSummary();if(window.MathJax?.typesetPromise)MathJax.typesetPromise([document.getElementById('explanation')]).catch(()=>{});}
+function parseNums(s){return String(s??'').trim().replace(/,/g,'.').match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g)?.map(Number)||[];}
+function checkManual(){
+ const q=questions[index],value=document.getElementById('manual-answer').value.trim();
+ if(!value){alert('Vui lòng nhập đáp án trước khi kiểm tra.');document.getElementById('manual-answer').focus();return;}
+ attempts[q.id]=value;
+ if(q.targetValues){const nums=parseNums(value),ok=nums.length>=q.targetValues.length&&q.targetValues.every((t,i)=>Number.isFinite(nums[i])&&Math.abs(nums[i]-t)<=(q.targetTolerances?.[i]??q.tolerance??0.05));if(ok)solved.add(q.id);else solved.delete(q.id);}
+ else if(q.target!==undefined){const n=parseNums(value)[0],targets=Array.isArray(q.target)?q.target:[q.target],tol=q.tolerance??0.05;const ok=Number.isFinite(n)&&targets.some(t=>Math.abs(n-t)<=tol);if(ok)solved.add(q.id);else solved.delete(q.id);}
+ else solved.add(q.id);
+ render();
+}
+document.getElementById('btn-prev').addEventListener('click',()=>{if(index>0){index--;render();}});
+document.getElementById('btn-next').addEventListener('click',()=>{if(index<questions.length-1){index++;render();}else{document.getElementById('summary').textContent=`Đã đến hết 57 câu. Hoàn thành ${solved.size}/57 · Điểm tự động ${scoreCount()}.`;document.querySelector('.card:last-child').scrollIntoView({behavior:'smooth'});}});
+const sel=document.getElementById('question-select');questions.forEach((q,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`Câu ${i+1} · Mã gốc ${q.id}`;sel.appendChild(o);});sel.addEventListener('change',()=>{index=Number(sel.value);render();});
+render();
+</script>
+</body></html>
